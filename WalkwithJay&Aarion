@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Walks with Jay &amp; Aarion Pet Services</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #f97316 0%, #06b6d4 100%);
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .booking-form {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .success-message {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            display: none;
+        }
+        
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #f97316;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="smooth-scroll"><!-- Navigation -->
+  <nav class="fixed top-0 w-full bg-white shadow-lg z-50">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+     <div class="flex items-center"><span class="text-2xl">🐾</span> <span id="nav-business-name" class="ml-2 text-xl font-bold text-gray-800">Walks with Jay &amp; Aarion Pet Services</span>
+     </div>
+     <div class="hidden md:flex space-x-8"><a href="#home" class="text-gray-700 hover:text-orange-500 transition-colors">Home</a> <a href="#about" class="text-gray-700 hover:text-orange-500 transition-colors">About</a> <a href="#services" class="text-gray-700 hover:text-orange-500 transition-colors">Services</a> <a href="#pricing" class="text-gray-700 hover:text-orange-500 transition-colors">Pricing</a> <a href="#testimonials" class="text-gray-700 hover:text-orange-500 transition-colors">Reviews</a> <a href="#booking" class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition-colors">Book Now</a>
+     </div>
+    </div>
+   </div>
+  </nav><!-- Hero Section -->
+  <section id="home" class="gradient-bg min-h-screen flex items-center justify-center text-white">
+   <div class="max-w-4xl mx-auto text-center px-4">
+    <div class="fade-in">
+     <h1 id="hero-business-name" class="text-5xl md:text-6xl font-bold mb-6">Walks with Jay &amp; Aarion Pet Services</h1>
+     <p id="hero-tagline" class="text-xl md:text-2xl mb-8 opacity-90">Reliable Pet Care with a Personal Touch</p>
+     <p class="text-lg mb-8 opacity-80">Welcome to your trusted partner for dog walking, pet sitting, and grooming in Gilbert, AZ. We treat your pets like family.</p>
+     <div class="flex flex-col sm:flex-row gap-4 justify-center"><a href="#booking" class="bg-white text-orange-500 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">Book Service</a> <a href="#services" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-orange-500 transition-colors">Our Services</a>
+     </div>
+    </div>
+   </div>
+  </section><!-- About Section -->
+  <section id="about" class="py-20 bg-gray-50">
+   <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-16">
+     <h2 class="text-4xl font-bold text-gray-800 mb-6">About Us</h2>
+     <div class="w-24 h-1 bg-orange-500 mx-auto mb-8"></div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+     <div>
+      <p class="text-lg text-gray-600 mb-6">Walks with Jay &amp; Aarion Pet Services was founded with one goal: to provide compassionate, dependable care for pets in our community.</p>
+      <p class="text-lg text-gray-600 mb-6">With years of experience in customer service and hands-on roles, Jeremi brings professionalism, warmth, and a deep love for animals to every visit.</p>
+      <div class="flex items-center space-x-4">
+       <div class="bg-orange-100 p-3 rounded-full"><span class="text-2xl">❤️</span>
+       </div>
+       <div>
+        <h3 class="font-semibold text-gray-800">Passionate Care</h3>
+        <p class="text-gray-600">Every pet receives individual attention and love</p>
+       </div>
+      </div>
+     </div>
+     <div class="bg-white p-8 rounded-2xl shadow-lg">
+      <div class="text-center">
+       <div class="text-6xl mb-4">
+        🐕
+       </div>
+       <h3 class="text-2xl font-bold text-gray-800 mb-4">Why Choose Us?</h3>
+       <ul class="text-left space-y-3">
+        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Fully insured and bonded</li>
+        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Flexible scheduling</li>
+        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Regular updates and photos</li>
+        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Emergency contact available</li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Services Section -->
+  <section id="services" class="py-20 bg-white">
+   <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-16">
+     <h2 class="text-4xl font-bold text-gray-800 mb-6">Our Services</h2>
+     <div class="w-24 h-1 bg-orange-500 mx-auto mb-8"></div>
+     <p class="text-lg text-gray-600">Comprehensive pet care services tailored to your furry friend's needs</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+     <div class="card-hover bg-gradient-to-br from-orange-50 to-orange-100 p-8 rounded-2xl text-center">
+      <div class="text-5xl mb-4">
+       🚶‍♂️
+      </div>
+      <h3 class="text-2xl font-bold text-gray-800 mb-4">Dog Walking</h3>
+      <p class="text-gray-600 mb-6">Daily walks, potty breaks, and playtime tailored to your dog's energy level and personality.</p>
+      <ul class="text-sm text-gray-600 space-y-2">
+       <li>• 30-60 minute walks</li>
+       <li>• Customized routes</li>
+       <li>• Weather appropriate</li>
+       <li>• Photo updates</li>
+      </ul>
+     </div>
+     <div class="card-hover bg-gradient-to-br from-teal-50 to-teal-100 p-8 rounded-2xl text-center">
+      <div class="text-5xl mb-4">
+       🏠
+      </div>
+      <h3 class="text-2xl font-bold text-gray-800 mb-4">Pet Sitting</h3>
+      <p class="text-gray-600 mb-6">In-home visits for feeding, cuddles, and companionship while you're away from home.</p>
+      <ul class="text-sm text-gray-600 space-y-2">
+       <li>• Feeding &amp; fresh water</li>
+       <li>• Playtime &amp; attention</li>
+       <li>• Litter box cleaning</li>
+       <li>• Mail collection</li>
+      </ul>
+     </div>
+     <div class="card-hover bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-2xl text-center">
+      <div class="text-5xl mb-4">
+       ✨
+      </div>
+      <h3 class="text-2xl font-bold text-gray-800 mb-4">Grooming</h3>
+      <p class="text-gray-600 mb-6">Basic grooming services including brushing, nail trims, and baths — stress-free and gentle.</p>
+      <ul class="text-sm text-gray-600 space-y-2">
+       <li>• Brushing &amp; de-shedding</li>
+       <li>• Nail trimming</li>
+       <li>• Gentle baths</li>
+       <li>• Ear cleaning</li>
+      </ul>
+     </div>
+    </div>
+   </div>
+  </section><!-- Pricing Section -->
+  <section id="pricing" class="py-20 bg-gray-50">
+   <div class="max-w-4xl mx-auto px-4">
+    <div class="text-center mb-16">
+     <h2 class="text-4xl font-bold text-gray-800 mb-6">Pricing</h2>
+     <div class="w-24 h-1 bg-orange-500 mx-auto mb-8"></div>
+     <p class="text-lg text-gray-600">Affordable, transparent pricing for quality pet care</p>
+    </div>
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+     <div class="overflow-x-auto">
+      <table class="w-full">
+       <thead class="bg-orange-500 text-white">
+        <tr>
+         <th class="px-6 py-4 text-left font-semibold">Service</th>
+         <th class="px-6 py-4 text-left font-semibold">Duration</th>
+         <th class="px-6 py-4 text-left font-semibold">Price</th>
+        </tr>
+       </thead>
+       <tbody class="divide-y divide-gray-200">
+        <tr class="hover:bg-gray-50">
+         <td class="px-6 py-4 font-medium text-gray-800">Dog Walking</td>
+         <td class="px-6 py-4 text-gray-600">30 minutes</td>
+         <td class="px-6 py-4 text-orange-600 font-semibold">$25</td>
+        </tr>
+        <tr class="hover:bg-gray-50">
+         <td class="px-6 py-4 font-medium text-gray-800">Pet Sitting</td>
+         <td class="px-6 py-4 text-gray-600">1 hour</td>
+         <td class="px-6 py-4 text-orange-600 font-semibold">$30</td>
+        </tr>
+        <tr class="hover:bg-gray-50">
+         <td class="px-6 py-4 font-medium text-gray-800">Grooming</td>
+         <td class="px-6 py-4 text-gray-600">Varies</td>
+         <td class="px-6 py-4 text-orange-600 font-semibold">Starting at $25</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+     <div class="bg-gray-50 px-6 py-4">
+      <p class="text-center text-gray-600"><em>Custom packages available. Contact us for details and multi-pet discounts.</em></p>
+     </div>
+    </div>
+   </div>
+  </section><!-- Testimonials Section -->
+  <section id="testimonials" class="py-20 bg-white">
+   <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-16">
+     <h2 class="text-4xl font-bold text-gray-800 mb-6">What Pet Parents Say</h2>
+     <div class="w-24 h-1 bg-orange-500 mx-auto mb-8"></div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8">
+     <div class="bg-gradient-to-br from-orange-50 to-orange-100 p-8 rounded-2xl">
+      <div class="flex items-center mb-4">
+       <div class="text-yellow-400 text-xl">
+        ⭐⭐⭐⭐⭐
+       </div>
+      </div>
+      <p class="text-gray-700 mb-4 italic">"Aarion is amazing with our golden retriever! Always on time, super friendly, and our dog loves him. We get the cutest photos during walks!"</p>
+      <div class="flex items-center">
+       <div class="bg-orange-200 w-10 h-10 rounded-full flex items-center justify-center mr-3"><span class="text-orange-600 font-bold">S</span>
+       </div>
+       <div>
+        <p class="font-semibold text-gray-800">Sarah M.</p>
+        <p class="text-sm text-gray-600">Golden Retriever Owner</p>
+       </div>
+      </div>
+     </div>
+     <div class="bg-gradient-to-br from-teal-50 to-teal-100 p-8 rounded-2xl">
+      <div class="flex items-center mb-4">
+       <div class="text-yellow-400 text-xl">
+        ⭐⭐⭐⭐⭐
+       </div>
+      </div>
+      <p class="text-gray-700 mb-4 italic">"Reliable and kind. Jay made our vacation worry-free. Our cats were happy and well-cared for. Highly recommend!"</p>
+      <div class="flex items-center">
+       <div class="bg-teal-200 w-10 h-10 rounded-full flex items-center justify-center mr-3"><span class="text-teal-600 font-bold">D</span>
+       </div>
+       <div>
+        <p class="font-semibold text-gray-800">David R.</p>
+        <p class="text-sm text-gray-600">Cat Parent</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Booking Section -->
+  <section id="booking" class="py-20 bg-gradient-to-br from-orange-100 to-teal-100">
+   <div class="max-w-4xl mx-auto px-4">
+    <div class="text-center mb-16">
+     <h2 class="text-4xl font-bold text-gray-800 mb-6">Book Your Service</h2>
+     <div class="w-24 h-1 bg-orange-500 mx-auto mb-8"></div>
+     <p class="text-lg text-gray-600">Schedule your pet's care today — we'll get back to you within 24 hours</p>
+    </div>
+    <div class="booking-form rounded-2xl shadow-xl p-8">
+     <form id="booking-form">
+      <div class="grid md:grid-cols-2 gap-6 mb-6">
+       <div><label for="pet-name" class="block text-sm font-medium text-gray-700 mb-2">Pet's Name *</label> <input type="text" id="pet-name" name="pet-name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+       </div>
+       <div><label for="service" class="block text-sm font-medium text-gray-700 mb-2">Service Requested *</label> <select id="service" name="service" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"> <option value="">Select a service</option> <option value="Dog Walking">Dog Walking</option> <option value="Pet Sitting">Pet Sitting</option> <option value="Grooming">Grooming</option> <option value="Multiple Services">Multiple Services</option> </select>
+       </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mb-6">
+       <div><label for="date" class="block text-sm font-medium text-gray-700 mb-2">Preferred Date *</label> <input type="date" id="date" name="date" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+       </div>
+       <div><label for="time" class="block text-sm font-medium text-gray-700 mb-2">Preferred Time *</label> <select id="time" name="time" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"> <option value="">Select time</option> <option value="Morning (8AM-12PM)">Morning (8AM-12PM)</option> <option value="Afternoon (12PM-5PM)">Afternoon (12PM-5PM)</option> <option value="Evening (5PM-8PM)">Evening (5PM-8PM)</option> </select>
+       </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mb-6">
+       <div><label for="owner-name" class="block text-sm font-medium text-gray-700 mb-2">Your Name *</label> <input type="text" id="owner-name" name="owner-name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+       </div>
+       <div><label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label> <input type="tel" id="phone" name="phone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+       </div>
+      </div>
+      <div class="mb-6"><label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label> <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+      </div>
+      <div class="mb-6"><label for="instructions" class="block text-sm font-medium text-gray-700 mb-2">Special Instructions</label> <textarea id="instructions" name="instructions" rows="4" placeholder="Tell us about your pet's personality, special needs, or any other important information..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"></textarea>
+      </div><button type="submit" id="submit-btn" class="w-full bg-orange-500 text-white py-4 px-6 rounded-lg font-semibold hover:bg-orange-600 transition-colors flex items-center justify-center"> <span id="submit-text">Book Service</span>
+       <div class="loading-spinner ml-2"></div></button>
+     </form>
+     <div id="success-message" class="success-message">
+      <div class="flex items-center"><span class="text-2xl mr-3">✅</span>
+       <div>
+        <h3 class="font-semibold">Booking Request Submitted!</h3>
+        <p>We'll contact you within 24 hours to confirm your appointment.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- FAQ Section -->
+  <section class="py-20 bg-gray-50">
+   <div class="max-w-4xl mx-auto px-4">
+    <div class="text-center mb-16">
+     <h2 class="text-4xl font-bold text-gray-800 mb-6">Frequently Asked Questions</h2>
+     <div class="w-24 h-1 bg-orange-500 mx-auto mb-8"></div>
+    </div>
+    <div class="space-y-6">
+     <div class="bg-white rounded-lg shadow-md p-6">
+      <h3 class="text-lg font-semibold text-gray-800 mb-3">What areas do you serve?</h3>
+      <p class="text-gray-600">We proudly serve Gilbert, Mesa, and Chandler, AZ. Contact us if you're in a nearby area!</p>
+     </div>
+     <div class="bg-white rounded-lg shadow-md p-6">
+      <h3 class="text-lg font-semibold text-gray-800 mb-3">Are you insured?</h3>
+      <p class="text-gray-600">Yes, we're fully insured and bonded for your complete peace of mind.</p>
+     </div>
+     <div class="bg-white rounded-lg shadow-md p-6">
+      <h3 class="text-lg font-semibold text-gray-800 mb-3">Can I meet you before booking?</h3>
+      <p class="text-gray-600">Absolutely! We offer free meet-and-greets so you and your pet can get comfortable with us first.</p>
+     </div>
+     <div class="bg-white rounded-lg shadow-md p-6">
+      <h3 class="text-lg font-semibold text-gray-800 mb-3">What if there's an emergency?</h3>
+      <p class="text-gray-600">We have 24/7 emergency contact availability and will immediately contact you and your veterinarian if needed.</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- Contact Section -->
+  <section class="py-20 bg-white">
+   <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-16">
+     <h2 class="text-4xl font-bold text-gray-800 mb-6">Get In Touch</h2>
+     <div class="w-24 h-1 bg-orange-500 mx-auto mb-8"></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8 text-center">
+     <div class="bg-gradient-to-br from-orange-50 to-orange-100 p-8 rounded-2xl">
+      <div class="text-4xl mb-4">
+       📞
+      </div>
+      <h3 class="text-xl font-semibold text-gray-800 mb-2">Phone</h3>
+      <p id="contact-phone" class="text-orange-600 font-medium">763-313-2815</p>
+     </div>
+     <div class="bg-gradient-to-br from-teal-50 to-teal-100 p-8 rounded-2xl">
+      <div class="text-4xl mb-4">
+       ✉️
+      </div>
+      <h3 class="text-xl font-semibold text-gray-800 mb-2">Email</h3>
+      <p id="contact-email" class="text-teal-600 font-medium">jjtoe27@icloud.com</p>
+     </div>
+     <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-2xl">
+      <div class="text-4xl mb-4">
+       📍
+      </div>
+      <h3 class="text-xl font-semibold text-gray-800 mb-2">Service Area</h3>
+      <p id="contact-location" class="text-purple-600 font-medium">Gilbert, AZ</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer class="bg-gray-800 text-white py-12">
+   <div class="max-w-6xl mx-auto px-4 text-center">
+    <div class="flex items-center justify-center mb-6"><span class="text-3xl mr-3">🐾</span> <span id="footer-business-name" class="text-2xl font-bold">Walks with Jay &amp; Aarion Pet Services</span>
+    </div>
+    <p class="text-gray-400 mb-6">Providing loving, reliable pet care in Gilbert, AZ and surrounding areas</p>
+    <div class="border-t border-gray-700 pt-6">
+     <p class="text-gray-400">© 2024 Walks with Jay &amp; Aarion Pet Services. All rights reserved.</p>
+    </div>
+   </div>
+  </footer>
+  <script>
+        // Configuration object
+        const defaultConfig = {
+            business_name: "Walks with Jay & Aarion Pet Services",
+            tagline: "Reliable Pet Care with a Personal Touch",
+            phone_number: "763-313-2815",
+            email_address: "jjtoe27@icloud.com",
+            location: "Gilbert, AZ",
+            primary_color: "#f97316",
+            secondary_color: "#06b6d4"
+        };
+
+        // Data SDK handler
+        const dataHandler = {
+            onDataChanged(bookings) {
+                // Update booking count or display if needed
+                console.log(`Total bookings: ${bookings.length}`);
+            }
+        };
+
+        // Initialize SDKs
+        async function initializeApp() {
+            // Initialize Data SDK
+            if (window.dataSdk) {
+                const initResult = await window.dataSdk.init(dataHandler);
+                if (!initResult.isOk) {
+                    console.error("Failed to initialize data SDK");
+                }
+            }
+
+            // Initialize Element SDK
+            if (window.elementSdk) {
+                await window.elementSdk.init({
+                    defaultConfig,
+                    render: async (config) => {
+                        // Update business name throughout the site
+                        const businessName = config.business_name || defaultConfig.business_name;
+                        const tagline = config.tagline || defaultConfig.tagline;
+                        const phone = config.phone_number || defaultConfig.phone_number;
+                        const email = config.email_address || defaultConfig.email_address;
+                        const location = config.location || defaultConfig.location;
+
+                        // Update all business name elements
+                        document.getElementById('nav-business-name').textContent = businessName;
+                        document.getElementById('hero-business-name').textContent = businessName;
+                        document.getElementById('footer-business-name').textContent = businessName;
+                        
+                        // Update tagline
+                        document.getElementById('hero-tagline').textContent = tagline;
+                        
+                        // Update contact information
+                        document.getElementById('contact-phone').textContent = phone;
+                        document.getElementById('contact-email').textContent = email;
+                        document.getElementById('contact-location').textContent = location;
+                    },
+                    mapToCapabilities: (config) => ({
+                        recolorables: [
+                            {
+                                get: () => config.primary_color || defaultConfig.primary_color,
+                                set: (value) => {
+                                    if (window.elementSdk) {
+                                        window.elementSdk.setConfig({ primary_color: value });
+                                    }
+                                }
+                            },
+                            {
+                                get: () => config.secondary_color || defaultConfig.secondary_color,
+                                set: (value) => {
+                                    if (window.elementSdk) {
+                                        window.elementSdk.setConfig({ secondary_color: value });
+                                    }
+                                }
+                            }
+                        ],
+                        borderables: [],
+                        fontEditable: undefined,
+                        fontSizeable: undefined
+                    }),
+                    mapToEditPanelValues: (config) => new Map([
+                        ["business_name", config.business_name || defaultConfig.business_name],
+                        ["tagline", config.tagline || defaultConfig.tagline],
+                        ["phone_number", config.phone_number || defaultConfig.phone_number],
+                        ["email_address", config.email_address || defaultConfig.email_address],
+                        ["location", config.location || defaultConfig.location]
+                    ])
+                });
+            }
+        }
+
+        // Booking form handling
+        document.getElementById('booking-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submit-btn');
+            const submitText = document.getElementById('submit-text');
+            const spinner = document.querySelector('.loading-spinner');
+            const successMessage = document.getElementById('success-message');
+            
+            // Show loading state
+            submitText.textContent = 'Submitting...';
+            spinner.style.display = 'inline-block';
+            submitBtn.disabled = true;
+            
+            // Collect form data
+            const formData = {
+                pet_name: document.getElementById('pet-name').value,
+                service: document.getElementById('service').value,
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                owner_name: document.getElementById('owner-name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                special_instructions: document.getElementById('instructions').value,
+                created_at: new Date().toISOString()
+            };
+            
+            // Submit to Data SDK
+            if (window.dataSdk) {
+                const result = await window.dataSdk.create(formData);
+                
+                if (result.isOk) {
+                    // Show success message
+                    successMessage.style.display = 'block';
+                    document.getElementById('booking-form').reset();
+                    
+                    // Scroll to success message
+                    successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    // Show error message
+                    alert('There was an error submitting your booking. Please try again or call us directly.');
+                }
+            }
+            
+            // Reset button state
+            submitText.textContent = 'Book Service';
+            spinner.style.display = 'none';
+            submitBtn.disabled = false;
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Set minimum date to today
+        document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+        // Initialize the app
+        initializeApp();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98f26ecff14c2f07',t:'MTc2MDU2Mzk4Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
