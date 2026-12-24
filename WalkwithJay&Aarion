@@ -8,18 +8,44 @@
   <script src="/_sdk/data_sdk.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary-color: #f97316;
+            --secondary-color: #06b6d4;
+        }
+
         body {
             box-sizing: border-box;
         }
-        
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
         
         * {
             font-family: 'Poppins', sans-serif;
         }
         
         .gradient-bg {
-            background: linear-gradient(135deg, #f97316 0%, #06b6d4 100%);
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        }
+
+        .bg-orange-500 {
+            background-color: var(--primary-color) !important;
+        }
+
+        .hover\:bg-orange-600:hover {
+            background-color: color-mix(in srgb, var(--primary-color), black 12%) !important;
+        }
+
+        .text-orange-500,
+        .text-orange-600 {
+            color: var(--primary-color) !important;
+        }
+
+        .border-orange-500 {
+            border-color: var(--primary-color) !important;
+        }
+
+        .focus\:ring-orange-500:focus {
+            --tw-ring-color: var(--primary-color) !important;
         }
         
         .card-hover {
@@ -57,13 +83,21 @@
             margin-top: 1rem;
             display: none;
         }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+        }
         
         .loading-spinner {
             display: none;
             width: 20px;
             height: 20px;
             border: 2px solid #f3f3f3;
-            border-top: 2px solid #f97316;
+            border-top: 2px solid var(--primary-color);
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
@@ -308,6 +342,7 @@
        </div>
       </div>
      </div>
+      <p id="error-message" class="error-message" role="alert" hidden>We couldn't submit your booking. Please try again or call us directly.</p>
     </div>
    </div>
   </section><!-- FAQ Section -->
@@ -402,68 +437,70 @@
         async function initializeApp() {
             // Initialize Data SDK
             if (window.dataSdk) {
-                const initResult = await window.dataSdk.init(dataHandler);
-                if (!initResult.isOk) {
-                    console.error("Failed to initialize data SDK");
+                try {
+                    const initResult = await window.dataSdk.init(dataHandler);
+                    if (!initResult.isOk) {
+                        console.error("Failed to initialize data SDK");
+                    }
+                } catch (error) {
+                    console.error("Failed to initialize data SDK", error);
                 }
             }
 
             // Initialize Element SDK
             if (window.elementSdk) {
-                await window.elementSdk.init({
-                    defaultConfig,
-                    render: async (config) => {
-                        // Update business name throughout the site
-                        const businessName = config.business_name || defaultConfig.business_name;
-                        const tagline = config.tagline || defaultConfig.tagline;
-                        const phone = config.phone_number || defaultConfig.phone_number;
-                        const email = config.email_address || defaultConfig.email_address;
-                        const location = config.location || defaultConfig.location;
+                try {
+                    await window.elementSdk.init({
+                        defaultConfig,
+                        render: async (config) => {
+                            const businessName = config.business_name || defaultConfig.business_name;
+                            const tagline = config.tagline || defaultConfig.tagline;
+                            const phone = config.phone_number || defaultConfig.phone_number;
+                            const email = config.email_address || defaultConfig.email_address;
+                            const location = config.location || defaultConfig.location;
+                            const primaryColor = config.primary_color || defaultConfig.primary_color;
+                            const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
 
-                        // Update all business name elements
-                        document.getElementById('nav-business-name').textContent = businessName;
-                        document.getElementById('hero-business-name').textContent = businessName;
-                        document.getElementById('footer-business-name').textContent = businessName;
-                        
-                        // Update tagline
-                        document.getElementById('hero-tagline').textContent = tagline;
-                        
-                        // Update contact information
-                        document.getElementById('contact-phone').textContent = phone;
-                        document.getElementById('contact-email').textContent = email;
-                        document.getElementById('contact-location').textContent = location;
-                    },
-                    mapToCapabilities: (config) => ({
-                        recolorables: [
-                            {
-                                get: () => config.primary_color || defaultConfig.primary_color,
-                                set: (value) => {
-                                    if (window.elementSdk) {
+                            document.getElementById('nav-business-name').textContent = businessName;
+                            document.getElementById('hero-business-name').textContent = businessName;
+                            document.getElementById('footer-business-name').textContent = businessName;
+                            document.getElementById('hero-tagline').textContent = tagline;
+                            document.getElementById('contact-phone').textContent = phone;
+                            document.getElementById('contact-email').textContent = email;
+                            document.getElementById('contact-location').textContent = location;
+                            document.documentElement.style.setProperty('--primary-color', primaryColor);
+                            document.documentElement.style.setProperty('--secondary-color', secondaryColor);
+                        },
+                        mapToCapabilities: (config) => ({
+                            recolorables: [
+                                {
+                                    get: () => config.primary_color || defaultConfig.primary_color,
+                                    set: (value) => {
                                         window.elementSdk.setConfig({ primary_color: value });
                                     }
-                                }
-                            },
-                            {
-                                get: () => config.secondary_color || defaultConfig.secondary_color,
-                                set: (value) => {
-                                    if (window.elementSdk) {
+                                },
+                                {
+                                    get: () => config.secondary_color || defaultConfig.secondary_color,
+                                    set: (value) => {
                                         window.elementSdk.setConfig({ secondary_color: value });
                                     }
                                 }
-                            }
-                        ],
-                        borderables: [],
-                        fontEditable: undefined,
-                        fontSizeable: undefined
-                    }),
-                    mapToEditPanelValues: (config) => new Map([
-                        ["business_name", config.business_name || defaultConfig.business_name],
-                        ["tagline", config.tagline || defaultConfig.tagline],
-                        ["phone_number", config.phone_number || defaultConfig.phone_number],
-                        ["email_address", config.email_address || defaultConfig.email_address],
-                        ["location", config.location || defaultConfig.location]
-                    ])
-                });
+                            ],
+                            borderables: [],
+                            fontEditable: undefined,
+                            fontSizeable: undefined
+                        }),
+                        mapToEditPanelValues: (config) => new Map([
+                            ["business_name", config.business_name || defaultConfig.business_name],
+                            ["tagline", config.tagline || defaultConfig.tagline],
+                            ["phone_number", config.phone_number || defaultConfig.phone_number],
+                            ["email_address", config.email_address || defaultConfig.email_address],
+                            ["location", config.location || defaultConfig.location]
+                        ])
+                    });
+                } catch (error) {
+                    console.error("Failed to initialize element SDK", error);
+                }
             }
         }
 
@@ -475,7 +512,11 @@
             const submitText = document.getElementById('submit-text');
             const spinner = document.querySelector('.loading-spinner');
             const successMessage = document.getElementById('success-message');
-            
+            const errorMessage = document.getElementById('error-message');
+
+            errorMessage.hidden = true;
+            successMessage.style.display = 'none';
+
             // Show loading state
             submitText.textContent = 'Submitting...';
             spinner.style.display = 'inline-block';
@@ -493,28 +534,30 @@
                 special_instructions: document.getElementById('instructions').value,
                 created_at: new Date().toISOString()
             };
-            
-            // Submit to Data SDK
-            if (window.dataSdk) {
-                const result = await window.dataSdk.create(formData);
-                
-                if (result.isOk) {
-                    // Show success message
-                    successMessage.style.display = 'block';
-                    document.getElementById('booking-form').reset();
-                    
-                    // Scroll to success message
-                    successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                } else {
-                    // Show error message
-                    alert('There was an error submitting your booking. Please try again or call us directly.');
+
+            try {
+                if (!window.dataSdk) {
+                    throw new Error("Booking service is unavailable");
                 }
+
+                const result = await window.dataSdk.create(formData);
+
+                if (!result.isOk) {
+                    throw new Error("Booking request was rejected");
+                }
+
+                successMessage.style.display = 'block';
+                document.getElementById('booking-form').reset();
+                successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } catch (error) {
+                console.error("Failed to submit booking request", error);
+                errorMessage.hidden = false;
+                errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } finally {
+                submitText.textContent = 'Book Service';
+                spinner.style.display = 'none';
+                submitBtn.disabled = false;
             }
-            
-            // Reset button state
-            submitText.textContent = 'Book Service';
-            spinner.style.display = 'none';
-            submitBtn.disabled = false;
         });
 
         // Smooth scrolling for navigation links
@@ -531,8 +574,12 @@
             });
         });
 
-        // Set minimum date to today
-        document.getElementById('date').min = new Date().toISOString().split('T')[0];
+        // Set minimum date using the visitor's local calendar date.
+        const today = new Date();
+        const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+            .toISOString()
+            .slice(0, 10);
+        document.getElementById('date').min = localToday;
 
         // Initialize the app
         initializeApp();
